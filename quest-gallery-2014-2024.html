@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2014–2024 Studio Quest Photo Vault | Ron Higgins Music &amp; The Partnership Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090c12;
+            --bg-card: #121722;
+            --gold: #d4af37;
+            --gold-light: #f3d57a;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(212, 175, 55, 0.35);
+            --font-display: 'Cinzel', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: radial-gradient(circle at top center, #161d2e 0%, var(--bg-dark) 55%);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 2rem;
+            background: rgba(9, 12, 18, 0.92);
+            border-bottom: 1px solid var(--border-glass);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .topbar a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .topbar a:hover { color: #fff; }
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 2rem;
+            text-align: center;
+        }
+        .pill {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            max-width: 780px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .chapter-head {
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 0.6rem;
+            margin: 3rem 0 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .chapter-head h2 {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            color: var(--gold-light);
+        }
+        .chapter-head span {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .vault-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .vault-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.65);
+        }
+        .vault-img {
+            height: 230px;
+            background: #16120e;
+            overflow: hidden;
+        }
+        .vault-img a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .vault-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .vault-info {
+            padding: 1.1rem 1.2rem;
+        }
+        .vault-info h4 {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+        .vault-info p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+        .growing-note {
+            margin: 3.5rem auto 2rem;
+            padding: 1.75rem;
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px dashed var(--border-gold);
+            border-radius: 14px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        .growing-note strong { color: var(--gold-light); }
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="topbar">
+        <a href="ronhigginsmusic.html#timeline">← Back to 60-Year Living Timeline</a>
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+            <a href="index.html">✦ The Partnership Hub</a>
+            <a href="higgins-family-productions.html">🏛️ Studio Museum (1996–2014)</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="pill">📸 Living Overflow Archive · 2014–2024</div>
+        <h1>The 10-Year Solo Artist Gear &amp; Studio Quest Vault</h1>
+        <p>
+            A behind-the-scenes museum of the consoles, converters, tube preamps, patchbays, guitars, and DAWs Ron Higgins explored from 2014 to 2024 on his quest for the ultimate creative rig—before discovering that the true magic bullet in 2026 was Human + AI partnership with Antigravity. Click any photo to view full size.
+        </p>
+    </header>
+
+    <main class="container">
+        <!-- CHAPTER 1: CONSOLES & MIX ROOMS -->
+        <div class="chapter-head">
+            <h2>1. Flagship Consoles &amp; Mix Rooms</h2>
+            <span>API "The Box" · ICON D-Control ES · Multi-Station Rooms</span>
+        </div>
+        <div class="vault-grid">
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_01_api_box_dual_screens.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_01_api_box_dual_screens.jpg" alt="API The Box with dual vertical and horizontal DAW monitors"></a></div>
+                <div class="vault-info"><h4>API "The Box" &amp; Dual Displays</h4><p>Vertical mixer display alongside the horizontal arrange screen right above the API console.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_05_api_box_genelecs.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_05_api_box_genelecs.jpg" alt="API The Box flanked by Genelec studio monitors"></a></div>
+                <div class="vault-info"><h4>API "The Box" &amp; Genelec Monitors</h4><p>Bi-amped Genelec reference monitors flanking the analog summing centerpiece.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_08_api_box_overhead.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_08_api_box_overhead.jpg" alt="Overhead view of API The Box console"></a></div>
+                <div class="vault-info"><h4>API "The Box" Overhead View</h4><p>Discrete analog routing, 550A/512c modules, and twin analog VU meters up close.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_09_api_box_lyrics_cans.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_09_api_box_lyrics_cans.jpg" alt="Printed lyric sheet and studio headphones resting on API The Box"></a></div>
+                <div class="vault-info"><h4>Lyrics &amp; Cans on the Console</h4><p>Working lyric sheet and Sony studio headphones resting right on the API faders mid-session.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_06_icon_console_kyoto.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_06_icon_console_kyoto.jpg" alt="Digidesign ICON D-Control ES with curved display"></a></div>
+                <div class="vault-info"><h4>ICON D-Control ES Center Section</h4><p>The expansive tactile surface of the 32-channel Digidesign ICON D-Control ES.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_07_icon_console_mixer.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_07_icon_console_mixer.jpg" alt="ICON D-Control ES running full Pro Tools mixer"></a></div>
+                <div class="vault-info"><h4>ICON D-Control ES in Pro Tools Mix</h4><p>Full multitrack Pro Tools|HD session mapped across the D-Control ES.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_02_studio_wide_room.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_02_studio_wide_room.jpg" alt="Wide room view of Ron Higgins multi-station Mandan studio"></a></div>
+                <div class="vault-info"><h4>Full-Room Multi-Station Sweep</h4><p>Living inside the studio—multiple tracking, synth, and mastering stations in one creative room.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_10_multi_station_room.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_10_multi_station_room.jpg" alt="Multi-computer studio stations lined along the wall"></a></div>
+                <div class="vault-info"><h4>The Multi-Station Fleet</h4><p>Dedicated Mac stations side by side for Pro Tools Ultimate, Logic Pro, and mastering.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_03_compact_table_rig.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_03_compact_table_rig.jpg" alt="Compact round-table DAW workstation"></a></div>
+                <div class="vault-info"><h4>Compact Round-Table Workstation</h4><p>Testing lean, cozy, zero-friction desktop tracking setups right at the table.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_11_console_laptop_desk.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_11_console_laptop_desk.jpg" alt="Control surface paired with MacBook Pro tracking rig"></a></div>
+                <div class="vault-info"><h4>Control Surface &amp; Laptop Rig</h4><p>Bridging tactile hardware faders with portable MacBook Pro recording power.</p></div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 2: GUITARS, KEYS & OUTBOARD IRON -->
+        <div class="chapter-head">
+            <h2>2. Guitars, Keys, Outboard Iron &amp; DAWs</h2>
+            <span>Avalon · Akai MPC X · PRS · Jaguar · Nord Lead · Patchbays</span>
+        </div>
+        <div class="vault-grid">
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_20_avalon_vt737_closeup.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_20_avalon_vt737_closeup.jpg" alt="Close-up of Avalon VT-737sp Tube Preamp"></a></div>
+                <div class="vault-info"><h4>Avalon VT-737sp Close-Up</h4><p>Iconic silver-faced Class-A tube mic preamp, opto-compressor, and sweep EQ.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_19_akai_mpc_x_closeup.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_19_akai_mpc_x_closeup.jpg" alt="Close-up of Akai MPC X pads and touchscreen"></a></div>
+                <div class="vault-info"><h4>Akai MPC X Up Close</h4><p>Tilted touchscreen, 16 velocity pads, and Q-Link encoders ready for rhythmic experiments.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_14_patchbay_wiring.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_14_patchbay_wiring.jpg" alt="Studio rack patchbay and color-coded wiring"></a></div>
+                <div class="vault-info"><h4>The Patchbay &amp; Outboard Rack</h4><p>Color-coded analog routing connecting preamps, compressors, and converters.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_12_jaguar_yellow_lp.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_12_jaguar_yellow_lp.jpg" alt="White American Fender Jaguar and yellow electric guitar"></a></div>
+                <div class="vault-info"><h4>American Fender Jaguar &amp; Yellow LP</h4><p>The white American Fender Jaguar (heard on <em>Too Much Truth In Honesty</em>) alongside the yellow single-cut.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_13_yellow_lp_nord_lead.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_13_yellow_lp_nord_lead.jpg" alt="Yellow electric guitar and red Nord Lead synthesizer"></a></div>
+                <div class="vault-info"><h4>Guitars &amp; Red Nord Lead Synth</h4><p>Electric guitars standing beside the red Nord Lead keyboard (heard on <em>In The Back Of Your Mind</em>).</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_17_prs_se245_closeup.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_17_prs_se245_closeup.jpg" alt="PRS SE 245 electric guitar close-up"></a></div>
+                <div class="vault-info"><h4>PRS SE 245 Single-Cut</h4><p>Rich sunburst PRS SE 245 with bird inlays ready for thick humbucker tones.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_21_guitar_lineup_rack.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_21_guitar_lineup_rack.jpg" alt="PRS, surf-green Telecaster, and Mustang Bass lined up by the MacBook workstation"></a></div>
+                <div class="vault-info"><h4>The Guitar Lineup at the Desk</h4><p>PRS, surf-green Telecaster, and Fender Mustang Bass within arm's reach of the DAW.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_18_orange_guitar_vocal_rig.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_18_orange_guitar_vocal_rig.jpg" alt="Orange electric guitar, boom vocal mic, and mixing desk"></a></div>
+                <div class="vault-info"><h4>Orange Electric &amp; Vocal Rig</h4><p>Guitars, boom mic with pop filter, and console wired for spontaneous inspiration.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_22_u87_daw_mixer.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_22_u87_daw_mixer.jpg" alt="Neumann U87 condenser mic facing the Pro Tools mixer display"></a></div>
+                <div class="vault-info"><h4>Neumann U87 &amp; Full Mix Screen</h4><p>Classic U87 silhouette standing guard in front of a 32-track mix session.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_15_protools_dual_screen.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_15_protools_dual_screen.jpg" alt="Dual-screen Pro Tools multitrack arrangement"></a></div>
+                <div class="vault-info"><h4>Pro Tools Multitrack Arrangement</h4><p>Stacked color-coded stems, vocal harmonies, and guitar tracks in deep arrangement mode.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_16_dual_display_desk.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_16_dual_display_desk.jpg" alt="Dual-display studio tracking station"></a></div>
+                <div class="vault-info"><h4>Dual-Display Command Desk</h4><p>Side-by-side arrangement and metering screens during CletusMaxx production.</p></div>
+            </div>
+        </div>
+
+        <!-- CHAPTER 3: IN THE STUDIO — SESSIONS & ACTION -->
+        <div class="chapter-head">
+            <h2>3. In the Studio — Sessions &amp; Action</h2>
+            <span>Live Guitars · Consoles · Jamming in Mandan</span>
+        </div>
+        <div class="vault-grid">
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_23_ron_red_sg_console.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_23_ron_red_sg_console.jpg" alt="Ron Higgins tracking red SG electric guitar in headphones beside console" style="object-position: top;"></a></div>
+                <div class="vault-info"><h4>Ron Tracking the Red SG</h4><p>Headphones on, red SG plugged in, and electronic drum kit right behind the console.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_04_icon_guitar_session.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_04_icon_guitar_session.jpg" alt="Guitar tracking session beside the Digidesign ICON D-Control ES" style="object-position: top;"></a></div>
+                <div class="vault-info"><h4>Guitar Tracking by the ICON</h4><p>Laying down electric guitar takes right beside the 32-channel ICON D-Control ES.</p></div>
+            </div>
+            <div class="vault-card">
+                <div class="vault-img"><a href="images/quest_2014_2024/ovf_24_console_edrums_jam.jpg" target="_blank"><img src="images/quest_2014_2024/ovf_24_console_edrums_jam.jpg" alt="Hands on the console faders beside the studio e-drums" style="object-position: top;"></a></div>
+                <div class="vault-info"><h4>Hands on the Faders</h4><p>Dialing in a studio jam mix right beside the electronic drum kit.</p></div>
+            </div>
+        </div>
+
+        <div class="growing-note">
+            <strong>📼 Living Vault — More 2014–2024 Treasures Coming Soon!</strong><br>
+            Next additions queued for this vault: earlier <strong>Digidesign C|24</strong> &amp; <strong>8-to-16-Channel Control One</strong> expansion rigs, plus classic session photos of <strong>Greg, Darin, and Ron</strong>!
+        </div>
+    </main>
+
+    <footer>
+        Ron Higgins Music · CletusMaxx Music Publishing (BMI) · Mandan, North Dakota<br>
+        Creative Commons CC BY-SA 4.0 · All for All
+    </footer>
+</body>
+</html>
